@@ -1,6 +1,6 @@
 {
   "common": {
-    "appName": "Chamuyo AI",
+    "appName": "Marlon AI",
     "continue": "Continue",
     "cancel": "Cancel",
     "back": "Back",
@@ -30,7 +30,7 @@
     "messageCopied": "Message copied"
   },
   "selectPhoto": {
-    "permissionNeeded": "Chamuyo AI needs access to your photos to analyze them.\nFrom Settings -> Privacy -> Photos -> Chamuyo AI."
+    "permissionNeeded": "Marlon AI needs access to your photos to analyze them.\nFrom Settings -> Privacy -> Photos -> Marlon AI."
   },
   "modes": {
     "Seductor": "Flirty",
@@ -110,7 +110,7 @@
       "terms": "Terms of use"
     },
     "unlock": {
-      "title": "Unlock ChamuyoAI to achieve your goals"
+      "title": "Unlock Marlon AI to achieve your goals"
     },
     "disclaimer": {
       "trial": "No payment will be charged at this time",

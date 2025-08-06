@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "chamuyoAI",
-    "slug": "chamuyoAI",
-    "version": "1.5.3",
+    "name": "Marlon AI",
+    "slug": "marlon-ai",
+    "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "myapp",
@@ -10,13 +10,13 @@
     "newArchEnabled": false,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.santiberruti1.chamuyoAI",
+      "bundleIdentifier": "com.santiberruti1.marlonai",
       "config": {
         "usesNonExemptEncryption": false
       },
       "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
-        "NSPhotoLibraryUsageDescription": "ChamuyoAI necesita acceso a tus fotos para analizarlas y ofrecerte respuestas."
+        "NSPhotoLibraryUsageDescription": "Marlon AI needs access to your photos to analyze them and provide responses."
       }
     },
     "android": {
@@ -24,7 +24,7 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#f84f4f"
       },
-      "package": "com.santiberruti1.chamuyoAI",
+      "package": "com.santiberruti1.marlonai",
       "googleServicesFile": "./google-services.json",
       "permissions": [
         "READ_EXTERNAL_STORAGE"
@@ -65,8 +65,9 @@
         "origin": false
       },
       "eas": {
-        "projectId": "7d35aabd-b463-44cb-8d30-5c1f921828d3"
+        "projectId": "c5b3a755-1150-41a9-8b2f-b6113487451c"
       }
-    }
+    },
+    "owner": "santiberruti1"
   }
 }

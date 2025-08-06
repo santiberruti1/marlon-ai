@@ -1,7 +1,7 @@
 {
-  "name": "chamuyoai",
+  "name": "marlon-ai",
   "main": "expo-router/entry",
-  "version": "1.5.3",
+  "version": "1.0.0",
   "scripts": {
     "start": "expo start --dev-client",
     "reset-project": "node ./scripts/reset-project.js",
