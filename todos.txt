@@ -1,0 +1,45 @@
+Onboarding:
+musts:
+ - Deployear serverless en nuevo ambiente y cambiar variable de entrono en expo
+nice to haves:
+ - Agregar pregunta para selccionar sexo (y agregar a las prompts, tambien la de a quien soles chamuyar)
+ - Guardar respuestas en async storage
+ - En la pantallde stats y el grafico, mostrar graficos y labels diferentes segun las respuestas de los objetivos
+ - En algun lado, tal vez en pre suscripcion agregar video demo (y musica? audio de ankara messi?)
+ - En la intro poner que el onboarding demora 30 segundos
+ - Los iconos de las apps quedaron medio de diferentes tamaños
+ - Poner que el algoritmo va mejorando segun lo que vas eligiendo
+
+ Suscripcion
+ - Poner una pre pantalla con un videito usando la app
+ - Poner abajo un ¿Porque cobramos por la app? los costos de manteimiento han sido muy grandes, han habido muchos usuarios gratuitos etc, y tendriamos que haber cerrado... las publicidades no son suficientes para mantener la aplicacion
+
+
+ Violations
+ - Cambiar para que cuando la edad sea menos de 18 igual se mande que tiene 18 años en las requests
+ - Hacer el moderation api
+
+General:
+ - Probar todo en android
+ - Canjear codigos sea una feature posta
+
+
+ USA:
+ - Traducir paywall a otros idiomas
+ - Cambiarle nombre a la app?
+ - Agregar más países habla inglesa, Wales, Ireland, etc
+ - Deployear serverless con nuevos idiomas de paises
+ - Hacer pagina web? pagar para aparecer en busquedas de google? mejorar pagina privacy policy, terms of use, etc? Pagar para aparecer en busquedas appstore? o mejorar visibilidad por lo menos
+ - En la appstore poner imagenes en ingles, descripcion en ingles, updetear el archivo de gelocalizacion
+ - Notificaciones?
+ - Usar fonts de la paywall en toda la app (SF Pro rounded)
+ - Comprar iphone y poner diferentes localidades con vpn para subir videos
+ - Revisar toda la app en ingles
+ - Poner tarjeta en superwall
+ - Los user attributes deberian setearse sin tener que tener suscripcion, ya de una despues del onboarding
+
+
+
+ ANTES DE QUE EXPLOTE:
+ - Android require actualizar la verison minima o algo asi (no se la fecha)
+ - Chat gpt require usar omni-moderation en vez de text-moderation (antes del 27 octubre) 

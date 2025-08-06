@@ -1,0 +1,238 @@
+{
+  "common": {
+    "appName": "Chamuyo AI",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "back": "Back",
+    "giveMore": "Show more",
+    "restore": "Restore Purchase",
+    "support": "Contact Support",
+    "copySupportEmail": "Support email copied to clipboard",
+    "redeem": "Redeem code",
+    "enterCode": "Enter code",
+    "confirm": "Confirm"
+  },
+  "mainComponent": {
+    "option": "Option {{number}}",
+    "giveMoreResponses": {
+      "few": "Show more",
+      "some": "Show me more",
+      "more": "More, please",
+      "fuel": "Keep it coming",
+      "dontTry": "Stop trying",
+      "lost": "You're off track..."
+    },
+    "subscriptionRequired": {
+      "proRequired": "PRO required",
+      "proMode": "{{mode}} mode requires PRO version",
+      "limitReached": "Subscribe to remove limits"
+    },
+    "messageCopied": "Message copied"
+  },
+  "selectPhoto": {
+    "permissionNeeded": "Chamuyo AI needs access to your photos to analyze them.\nFrom Settings -> Privacy -> Photos -> Chamuyo AI."
+  },
+  "modes": {
+    "Seductor": "Flirty",
+    "Tranquilo": "Chill",
+    "Romántico": "Romantic",
+    "Gracioso": "Funny",
+    "Misterioso": "Mysterious",
+    "Automático": "Automatic"
+  },
+  "placeholders": {
+    "conversation": "Select a conversation screenshot",
+    "story": "Select an Instagram story screenshot"
+  },
+  "limits": {
+    "dailyReached": "Daily limit reached",
+    "totalReached": "Limit reached",
+    "subscribe": "Subscribe to remove limits"
+  },
+  "config": {
+    "country": "Country",
+    "age": "Age",
+    "language": "Language"
+  },
+  "home": {
+    "settings": "Settings",
+    "respondConversation": "Reply to Conversation",
+    "respondConversationDesc": "Upload a screenshot of the conversation to get a response",
+    "respondStory": "Reply to Instagram Story",
+    "respondStoryDesc": "Upload a screenshot of the story to start off right",
+    "startConversation": "Start a Conversation",
+    "startConversationDesc": "Get the best lines to start a conversation (and hook up)"
+  },
+  "subscription": {
+    "title": "Start your FREE 3-day trial to continue",
+    "loading": "Loading...",
+    "error": "Couldn't load subscription data",
+    "errorSubtitle": "Please check your internet connection and try again",
+    "benefits": {
+      "moreDates": "🏆 Proven to get more dates",
+      "perfectResponse": "🔥 Send the perfect response",
+      "newModel": "🧠 Access our most advanced AI",
+      "respondStory": "⚡ Reply to Instagram stories",
+      "irresistible": "😏 Start irresistible conversations",
+      "unlimited": "♾️ Send unlimited messages",
+      "cancelAnytime": "🫡 Cancel anytime"
+    },
+    "freeTrial": "Activate 3-day free trial",
+    "plans": {
+      "annual": {
+        "title": "Annual Plan",
+        "save": "SAVE 80%",
+        "months": "12 months -",
+        "price": "$49.99",
+        "weekly": "$0.96 / week",
+        "period": "/ year"
+      },
+      "weekly": {
+        "title": "Weekly Plan",
+        "price": "$4.99 / week",
+        "period": "/ week"
+      },
+      "banner": {
+        "trial": "No payment due now, you can cancel before the charge",
+        "noTrial": "No commitment, can be canceled at any time"
+      }
+    },
+    "priceMessages": {
+      "trialAnnual": "3 days free and then {{price}} / year",
+      "trialWeekly": "3 days free and then {{price}} / week",
+      "noTrialAnnual": "Just {{price}} / year",
+      "noTrialWeekly": "Just {{price}} / week"
+    },
+    "continue": "Continue 🤝",
+    "legal": {
+      "privacy": "Privacy Policy",
+      "restore": "Restore purchase",
+      "terms": "Terms of use"
+    },
+    "unlock": {
+      "title": "Unlock ChamuyoAI to achieve your goals"
+    },
+    "disclaimer": {
+      "trial": "No payment will be charged at this time",
+      "noTrial": "No commitment, can be canceled at any time"
+    }
+  },
+  "onboarding": {
+    "intro": {
+      "title": "The AI you needed",
+      "subtitle": "Never run out of replies again",
+      "buttonText": "Start"
+    },
+    "country": {
+      "title": "What country are you from?",
+      "subtitle": "",
+      "buttonText": "Next",
+      "search": "Search..."
+    },
+    "age": {
+      "title": "How old are you?",
+      "subtitle": "Select your age range",
+      "buttonText": "Next"
+    },
+    "platforms": {
+      "title": "Which apps do you message on?",
+      "subtitle": "Select the platforms you use",
+      "buttonText": "Next",
+      "options": {
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "tinder": "Tinder",
+        "bumble": "Bumble",
+        "facebook": "Facebook",
+        "snapchat": "Snapchat",
+        "other": "Other"
+      }
+    },
+    "target": {
+      "title": "Who do you want to chat with?",
+      "subtitle": "Select your target audience",
+      "buttonText": "Next",
+      "options": {
+        "women": "Women",
+        "men": "Men"
+      }
+    },
+    "goals": {
+      "title": "What do you want to achieve?",
+      "subtitle": "Select your goals",
+      "buttonText": "Next",
+      "options": {
+        "dates": "Get dates",
+        "improve": "Improve my chats",
+        "relationship": "Find a stable relationship",
+        "enamorar": "Make someone I know fall in love",
+        "fun": "Have fun"
+      }
+    },
+    "stats": {
+      "title": "Chamuyo AI creates long-term results",
+      "subtitle": "87% of users reported improved social skills even in face-to-face interactions after 3 months of using Chamuyo AI"
+    },
+    "experience": {
+      "title": "How good are you at this?",
+      "subtitle": "Be honest about your current level",
+      "buttonText": "Next",
+      "options": {
+        "beginner": "I'm just starting",
+        "intermediate": "I can handle myself",
+        "pro": "Experienced"
+      }
+    },
+    "demo": {
+      "title": "Here are some tips",
+      "subtitle": "See how it works",
+      "buttonText": "Continue",
+      "titles": [
+        "Create engaging conversations",
+        "Always start on the right foot",
+        "Wordplay rules"
+      ],
+      "subtitles": [
+        "Surprise with your responses",
+        "First impression matters",
+        "Creativity is the key"
+      ]
+    },
+    "review": {
+      "title": "Give us a rating",
+      "subtitle": "Chamuyo AI is helping thousands of people like you",
+      "buttonText": "Get Started",
+      "usersCount": "+50k Chamuyo AI users",
+      "testimonials": {
+        "testimonial1": {
+          "name": "Richard P.",
+          "comment": "I managed to win over a coworker who had rejected me before"
+        },
+        "testimonial2": {
+          "name": "Tom G.",
+          "comment": "I never get left on read anymore, now I always surprise with my responses"
+        }
+      }
+    },
+    "loading": {
+      "title": "Configuring your algorithm",
+      "subtitle": "We're analyzing your responses",
+      "buttonText": "Continue",
+      "metrics": {
+        "seductor": "Flirty",
+        "gracioso": "Funny",
+        "misterioso": "Mysterious",
+        "romantico": "Romantic",
+        "directo": "Direct"
+      }
+    },
+    "completion": {
+      "title": "Everything is ready!",
+      "subtitle": "Your AI chat assistant is ready",
+      "buttonText": "Continue"
+    },
+    "bottomBar": {
+      "continue": "Next"
+    }
+  }
+}
