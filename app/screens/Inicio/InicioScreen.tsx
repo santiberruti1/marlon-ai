@@ -1,8 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Alert, Platform, TextInput, Modal } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import Octicons from '@expo/vector-icons/Octicons';
-import Purchases from 'react-native-purchases';
-import { Linking } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
 
 import { AppNavigatorProp } from '../../types/navigation';
@@ -11,15 +9,13 @@ import BotonInicio from '@/app/components/BotonInicio';
 import { spaces, typography } from '@/app/utils/theme';
 import Header from '@/app/components/Header';
 import { Iconos } from '@/app/types/general';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { AppState } from '@/app/types/state';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import i18n from '@/app/i18n';
 import { clearAsyncStorage } from '@/app/utils/asyncStorage';
 import RedeemCodeModal from '@/app/components/RedeemCodeModal';
 import { useSuperwallPaywall } from '@/app/hooks/useSuperwallPaywall';
-
-import { setSuscripcionActiva, setEditorMode } from '@/app/redux/slices/appSlice';
 
 const OFFLINE_MODE = process.env.EXPO_PUBLIC_OFFLINE_MODE;
 
@@ -34,12 +30,10 @@ const InicioScreen: React.FC<Props> = ({ navigation }) => {
   const insets = useSafeAreaInsets();
   const { showPaywall } = useSuperwallPaywall();
 
-  const dispatch = useDispatch();
-
   // Show paywall automatically for non-subscribers when screen loads
   useEffect(() => {
     let timeoutId: NodeJS.Timeout;
-    
+
     const showInitialPaywall = async () => {
       // Only show if user is not subscribed and we haven't shown it yet this session
       if (!suscripcionActiva && !hasShownInitialPaywall) {
@@ -59,32 +53,14 @@ const InicioScreen: React.FC<Props> = ({ navigation }) => {
     };
 
     showInitialPaywall();
-    
+
     // Cleanup timeout on unmount
     return () => {
       if (timeoutId) {
         clearTimeout(timeoutId);
       }
     };
-  }, [suscripcionActiva, hasShownInitialPaywall]); // Removed showPaywall from deps to prevent re-runs
-
-  const restaurarCompra = async () => {
-    try {
-      const restore = await Purchases.restorePurchases();
-      console.log(restore);
-      // ... check restored purchaserInfo to see if entitlement is now active
-      if (typeof restore.entitlements.active['pro'] !== 'undefined') {
-        console.log('Restaurar compra');
-        dispatch(setSuscripcionActiva(true));
-      }
-    } catch (e) {}
-  };
-
-  const sendEmail = (toEmail: string, subject = '', body = '') => {
-    const emailUrl = `mailto:${toEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    Linking.openURL(emailUrl).catch((err) => console.error('Error opening email app:', err));
-  };
+  }, [suscripcionActiva, hasShownInitialPaywall, showPaywall]);
 
   const copySupportEmailToClipboard = async () => {
     await Clipboard.setStringAsync('chamuyoai@gmail.com'); // Copy the message
@@ -138,10 +114,6 @@ const InicioScreen: React.FC<Props> = ({ navigation }) => {
       <View style={[styles.bottomContainer, { bottom: insets.bottom }]}>
         <TouchableOpacity onPress={copySupportEmailToClipboard} style={styles.bottomButton}>
           <Text style={styles.legalText}>{i18n.t('common.support')}</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity onPress={restaurarCompra} style={styles.bottomButton}>
-          <Text style={styles.legalText}>{i18n.t('common.restore')}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => setRedeemVisible(true)} style={styles.bottomButton}>

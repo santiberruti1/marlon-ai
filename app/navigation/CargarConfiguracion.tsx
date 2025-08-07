@@ -1,26 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { Platform } from 'react-native';
+import { useSuperwall, useUser } from 'expo-superwall';
 
 import { keys, getData, storeData, getUserId } from '../utils/asyncStorage';
-
 import { setEdad, setModo, setPais, setSuscripcionActiva } from '../redux/slices/appSlice';
 import { Modos, Paises, RangosEdades } from '../types/general';
-
-import Purchases from 'react-native-purchases';
-import { Platform } from 'react-native';
 import { initializeDailyCounter, MODO_DEFAULT } from '../utils/quota';
 import { RootState } from '../redux/store/rootReducer';
 import OnboardingFlow from '../screens/OnboardingFlow/OnboardingFlow';
 import { completeOnboarding } from '../store/slices/onboardingSlice';
-import { useSuperwall } from 'expo-superwall';
-import { migrateExistingSubscription } from '../utils/subscriptionMigration';
 
 const SUSCRIPCION_ACTIVA = Number(process.env.EXPO_PUBLIC_SUSCRIPCION_ACTIVA);
-
-const APIKeys = {
-  apple: process.env.EXPO_PUBLIC_REVENUE_CAT_APPLE || '',
-  google: process.env.EXPO_PUBLIC_REVENUE_CAT_GOOGLE || '',
-};
 
 interface Props {
   children: React.ReactNode;
@@ -30,7 +21,10 @@ const CargarConfiguracion: React.FC<Props> = ({ children }) => {
   const { isCompleted } = useSelector((state: RootState) => state.onboarding);
   const dispatch = useDispatch();
   const [datoFaltante, setDatoFaltante] = useState(false);
+  const [isInitialized, setIsInitialized] = useState(false);
   const superwall = useSuperwall();
+  const { user, subscriptionStatus } = useUser();
+  console.log('🔍 User:', user);
 
   useEffect(() => {
     initializeDailyCounter();
@@ -66,6 +60,10 @@ const CargarConfiguracion: React.FC<Props> = ({ children }) => {
   }, [isCompleted]);
 
   useEffect(() => {
+    if (isInitialized || !superwall || !subscriptionStatus) return; // Prevent re-running if already initialized or superwall not ready
+
+    console.log('🚀 Starting Superwall initialization...');
+
     const setOnboardingCompleted = async () => {
       const onboardingCompleted = await getData(keys.onboardingCompleted);
       if (onboardingCompleted === 'true') return;
@@ -82,79 +80,79 @@ const CargarConfiguracion: React.FC<Props> = ({ children }) => {
 
       // Check if we need to show onboarding
       if (savedPais && savedEdad) {
-        console.log('setting onboarding completed premium user');
+        console.log('setting onboarding completed for user');
         await storeData(keys.onboardingCompleted, 'true');
         dispatch(completeOnboarding());
       }
     };
 
-    const setup = async () => {
-      // Configure RevenueCat first
-      Purchases.setLogLevel(Purchases.LOG_LEVEL.DEBUG);
+    const setupSuperwallUser = async () => {
+      try {
+        // Generate or get user ID for Superwall
+        const userId = await getUserId();
+        console.log('🆔 Setting up Superwall user:', userId);
 
-      if (Platform.OS == 'ios') {
-        Purchases.configure({ apiKey: APIKeys.apple });
-      } else {
-        Purchases.configure({ apiKey: APIKeys.google });
-      }
+        // Identify user to Superwall
+        await superwall.identify(userId);
+        console.log('✅ User identified to Superwall');
 
-      // Use comprehensive migration utility for existing subscribers
-      console.log('🚀 Starting subscription migration process...');
-      const migrationResult = await migrateExistingSubscription(superwall);
-
-      console.log('Migration result:', migrationResult);
-
-      // ALWAYS identify user to Superwall (not just subscribers)
-      if (superwall && migrationResult.userId) {
-        try {
-          console.log('🆔 Identifying user to Superwall:', migrationResult.userId);
-          await superwall.identify(migrationResult.userId);
-          console.log('✅ User identified to Superwall');
-        } catch (error) {
-          console.log('❌ Failed to identify user to Superwall:', error);
-        }
-      }
-
-      if (migrationResult.hasActiveSubscription) {
-        console.log('✅ Active subscription found via:', migrationResult.migrationMethod);
-        dispatch(setSuscripcionActiva(true));
-        await setOnboardingCompleted();
-
-        // Set user attributes in Superwall for subscribers
+        // Set user attributes for better targeting
         const savedPais = await getData(keys.pais);
         const savedEdad = await getData(keys.edad);
 
-        if (superwall && migrationResult.userId) {
-          try {
-            const userAttributes = {
-              pais: savedPais || 'unknown',
-              edad: savedEdad || 'unknown',
-              subscriptionStatus: 'active',
-              platform: Platform.OS,
-              migrationMethod: migrationResult.migrationMethod,
-            };
+        const userAttributes = {
+          pais: savedPais || 'unknown',
+          edad: savedEdad || 'unknown',
+          platform: Platform.OS,
+          userId: userId,
+        };
 
-            await superwall.setUserAttributes(userAttributes);
-            console.log('Superwall user attributes set:', userAttributes);
-          } catch (error) {
-            console.log('Failed to set Superwall attributes:', error);
+        await superwall.setUserAttributes(userAttributes);
+        console.log('✅ Superwall user attributes set:', userAttributes);
+
+        // Check if user has active subscription via Superwall
+        console.log('🔍 Checking subscription status...');
+        try {
+          console.log('🔍 User subscription status:', subscriptionStatus);
+          if (subscriptionStatus.status === 'ACTIVE') {
+            console.log('✅ Subscription confirmed - user has access to features');
+            dispatch(setSuscripcionActiva(true));
+          } else {
+            console.log('❌ No active subscription detected');
           }
+        } catch (subscriptionError) {
+          console.log('⚠️ Subscription status check failed:', subscriptionError);
         }
-      } else {
-        console.log('❌ No active subscription found');
-        // User is not subscribed or migration failed
-        // Superwall will handle paywall presentation when needed
+
+        // Complete onboarding if user is subscribed
+        // The subscription status is set by the hook, so we don't need to check it here
+        await setOnboardingCompleted();
+
+        setIsInitialized(true);
+      } catch (error) {
+        console.error('❌ Error setting up Superwall user:', error);
+        // Set no subscription and mark as initialized to continue
+        dispatch(setSuscripcionActiva(false));
+        setIsInitialized(true); // Continue even if setup fails
       }
     };
 
+    // Handle offline mode or forced subscription
     if (SUSCRIPCION_ACTIVA) {
       dispatch(setSuscripcionActiva(true));
       setOnboardingCompleted();
+      setIsInitialized(true);
       return;
     }
 
-    setup().catch(console.log);
-  }, []);
+    setupSuperwallUser();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isInitialized, superwall, subscriptionStatus]); // Run when superwall becomes available and not yet initialized. checkSubscriptionStatus and dispatch are intentionally omitted to prevent infinite loops
+
+  // Wait for initialization to complete
+  if (!isInitialized) {
+    return null; // or a loading component
+  }
 
   // Only show onboarding if we're missing data or onboarding is not completed
   if (datoFaltante) return <OnboardingFlow />;

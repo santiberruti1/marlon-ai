@@ -37,8 +37,16 @@ General:
  - Revisar toda la app en ingles
  - Poner tarjeta en superwall
  - Los user attributes deberian setearse sin tener que tener suscripcion, ya de una despues del onboarding
+ - En la feature de los chamuyos randoms, hacer algo para que no repita. O hacer una lista de 100 chamuyos tipicos y mostrar esos, alguno AI en el medio, etc
+ - Agregar mas modos de chamuyos tipo el Marlon, y alguna otra celebridad, W Rizz, etc
+ - Revisar los textos de la paywall, onboarding, incio screen, a ver si tienen sentido en ingles
+ - Cuando pones redeem code, el modal que se abre esta en español siempre (chequear en todos lados si hay textos que no estan en translation files)
+ - A veces se queda ahi cargando como medi bug, me paso con la feature de los chamuyos random apenas me suscribi
+ - Revisar lo de los user attribtues, que todas las veces hay que mnadarlos es medio raro. creo que una ves que mandas, inicializas y listo. Lo unico a tener en cuenta es que si camviamos alguna cosa, ahi si hay que cambiarlos de nuevo capaz
 
-
+Marlon AI
+ - Meter MixPanel
+ - Configurar todo en la appstore, fotos, suscripciones, etc
 
  ANTES DE QUE EXPLOTE:
  - Android require actualizar la verison minima o algo asi (no se la fecha)
