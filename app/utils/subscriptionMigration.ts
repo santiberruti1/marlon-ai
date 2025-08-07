@@ -1,5 +1,4 @@
 import Purchases from 'react-native-purchases';
-import analytics from '@react-native-firebase/analytics';
 import { getUserId } from './asyncStorage';
 
 /**
@@ -46,10 +45,6 @@ export const migrateExistingSubscription = async (superwall?: any): Promise<Migr
           });
         }
 
-        await analytics().logEvent('subscription_migration_success', {
-          method: 'login',
-          user_created: created,
-        });
 
         return {
           success: true,
@@ -80,9 +75,6 @@ export const migrateExistingSubscription = async (superwall?: any): Promise<Migr
           });
         }
 
-        await analytics().logEvent('subscription_migration_success', {
-          method: 'restore',
-        });
 
         return {
           success: true,
@@ -104,9 +96,6 @@ export const migrateExistingSubscription = async (superwall?: any): Promise<Migr
       if (hasSubscription) {
         console.log('✅ Anonymous subscription found');
 
-        await analytics().logEvent('subscription_migration_success', {
-          method: 'anonymous_check',
-        });
 
         return {
           success: true,
@@ -121,7 +110,6 @@ export const migrateExistingSubscription = async (superwall?: any): Promise<Migr
     // No subscription found through any method
     console.log('❌ No active subscription found through any migration method');
 
-    await analytics().logEvent('subscription_migration_no_subscription');
 
     return {
       success: true, // Migration completed, just no subscription
@@ -132,9 +120,6 @@ export const migrateExistingSubscription = async (superwall?: any): Promise<Migr
   } catch (error) {
     console.error('❌ Migration failed completely:', error);
 
-    await analytics().logEvent('subscription_migration_error', {
-      error: error instanceof Error ? error.message : 'Unknown error',
-    });
 
     return {
       success: false,
@@ -174,9 +159,6 @@ export const manualSubscriptionRecovery = async (): Promise<MigrationResult> => 
     const restoreInfo = await Purchases.restorePurchases();
     const hasSubscription = typeof restoreInfo.entitlements.active['pro'] !== 'undefined';
 
-    await analytics().logEvent('manual_subscription_recovery', {
-      success: hasSubscription,
-    });
 
     return {
       success: true,

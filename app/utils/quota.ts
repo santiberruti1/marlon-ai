@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import analytics from '@react-native-firebase/analytics';
 import * as StoreReview from 'expo-store-review';
 
 import { keys } from './asyncStorage';
@@ -58,9 +57,6 @@ export const checkMessageLimits = async (modo?: Modos): Promise<AllowedLimitObje
 
   if (modo && !suscripcionActiva && modo != MODO_DEFAULT) {
     const returnValue = { allowed: false, reason: 'forbidden_modo' };
-    await analytics().logEvent('forbidden_modo', {
-      modo,
-    });
     showToast(
       'info',
       i18n.t('mainComponent.subscriptionRequired.proRequired'),
@@ -78,26 +74,22 @@ export const checkMessageLimits = async (modo?: Modos): Promise<AllowedLimitObje
   // Check the limits
   if (dailyMessages >= MESSAGE_LIMIT_DAILY && !suscripcionActiva) {
     const returnValue = { allowed: false, reason: 'daily_limit_reached' };
-    await analytics().logEvent('limitReached', returnValue);
     showToast('info', i18n.t('limits.dailyReached'), i18n.t('limits.subscribe'));
     return returnValue;
   }
   if (totalMessages >= MESSAGE_LIMIT_TOTAL && !suscripcionActiva) {
     const returnValue = { allowed: false, reason: 'total_limit_reached' };
-    await analytics().logEvent('limitReached', returnValue);
     showToast('info', i18n.t('limits.totalReached'), i18n.t('limits.subscribe'));
     return returnValue;
   }
 
   if (dailyMessages >= MESSAGE_LIMIT_ULTRA_DAILY) {
     const returnValue = { allowed: false, reason: 'ultra_daily_limit_reached' };
-    await analytics().logEvent('limitReached', returnValue);
     return returnValue;
   }
 
   if (totalMessages >= MESSAGE_LIMIT_ULTRA_TOTAL) {
     const returnValue = { allowed: false, reason: 'ultra_total_limit_reached' };
-    await analytics().logEvent('limitReached', returnValue);
     return returnValue;
   }
 

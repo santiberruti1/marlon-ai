@@ -2,7 +2,6 @@ import { usePlacement, useSuperwall } from 'expo-superwall';
 import type { PaywallInfo, PaywallResult } from 'expo-superwall/build/src/SuperwallExpoModule.types';
 import { useDispatch } from 'react-redux';
 import { setSuscripcionActiva } from '@/app/redux/slices/appSlice';
-import analytics from '@react-native-firebase/analytics';
 import Purchases from 'react-native-purchases';
 
 export const useSuperwallPaywall = () => {
@@ -12,14 +11,9 @@ export const useSuperwallPaywall = () => {
   const { registerPlacement, state: placementState } = usePlacement({
     onError: (err) => {
       console.error('Paywall Error:', err);
-      analytics().logEvent('paywall_error', { error: err });
     },
     onPresent: (info: PaywallInfo) => {
       console.log('Paywall Presented:', info);
-      analytics().logEvent('paywall_presented', {
-        placement: info.presentedByEventWithName || 'unknown',
-        paywall: info.identifier,
-      });
     },
     onDismiss: async (info: PaywallInfo, result: PaywallResult) => {
       console.log('🚪 Paywall Dismissed:', info, 'Result:', result);
@@ -35,11 +29,6 @@ export const useSuperwallPaywall = () => {
           subscriptionActivatedAt: new Date().toISOString(),
         });
 
-        analytics().logEvent('subscription_activated_immediate', {
-          placement: info.presentedByEventWithName || 'unknown',
-          paywall: info.identifier,
-          method: result.type,
-        });
 
         console.log(`🎉 Subscription activated immediately via ${result.type}!`);
         return; // ✅ Done! No need to check RevenueCat
@@ -95,13 +84,6 @@ export const useSuperwallPaywall = () => {
               subscriptionActivatedAt: new Date().toISOString(),
             });
 
-            analytics().logEvent('subscription_activated_fallback', {
-              placement: info.presentedByEventWithName || 'unknown',
-              paywall: info.identifier,
-              result: result.type,
-              detectedOnAttempt: attempt,
-              method: 'revenuecat_fallback',
-            });
 
             console.log(`🎉 Subscription successfully activated on attempt ${attempt}!`);
             return true;
@@ -150,13 +132,6 @@ export const useSuperwallPaywall = () => {
                     );
 
                     // Log this for analytics to track how often this happens
-                    analytics().logEvent('subscription_detection_failed', {
-                      placement: info.presentedByEventWithName || 'unknown',
-                      paywall: info.identifier,
-                      result: result.type,
-                      totalAttempts: 4,
-                      method: 'revenuecat_fallback_failed',
-                    });
                   }
                 }, 15000);
               }
@@ -165,12 +140,6 @@ export const useSuperwallPaywall = () => {
         }, 3000);
       }
 
-      analytics().logEvent('paywall_dismissed', {
-        placement: info.presentedByEventWithName || 'unknown',
-        paywall: info.identifier,
-        result: result.type,
-        processing_method: result.type === 'purchased' || result.type === 'restored' ? 'immediate' : 'fallback',
-      });
     },
   });
 
@@ -186,9 +155,6 @@ export const useSuperwallPaywall = () => {
           // TODO: CH-1: What is this? i dont think it works fine
           console.log('✅ Feature unlocked - user already has access');
 
-          analytics().logEvent('feature_already_unlocked', {
-            placement,
-          });
         },
       });
       console.log('✅ Placement registered successfully');

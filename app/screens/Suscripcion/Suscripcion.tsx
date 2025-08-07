@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Switch, ActivityIndicator, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Entypo from '@expo/vector-icons/Entypo';
-import analytics from '@react-native-firebase/analytics';
-import { getFeatureFlag, FEATURE_FLAGS } from '@/app/services/featureFlags';
 
 import { spaces, typography } from '@/app/utils/theme';
 //Creo que en la prebuild de v1.2.0 algo cambio en la congiruacion que aparece todo en rojo jaja
@@ -33,9 +31,6 @@ const Suscripcion = () => {
   const togglePruebaGratuitaSwitch = async () => {
     const activated = isPruebaGratutitaActivada;
     setIsPruebaGratuitaActivada((previousState) => !previousState);
-    await analytics().logEvent('togglePruebaGratuitaSwitch', {
-      valor: !activated,
-    });
   };
 
   const insets = useSafeAreaInsets();
@@ -105,13 +100,13 @@ const Suscripcion = () => {
 
   useEffect(() => {
     const checkCloseButtonVisibility = () => {
-      const shouldShow = OFFLINE_MODE || getFeatureFlag('SHOW_SUBSCRIPTION_CLOSE_BUTTON');
+      const shouldShow = !!OFFLINE_MODE;
       console.log('shouldShow: ', shouldShow);
       setShowCloseButton(shouldShow);
     };
 
     const checkAndroidAnnualPrice = () => {
-      const shouldShow = Platform.OS === 'android' && getFeatureFlag('ANDROID_ANNUAL_PRICE');
+      const shouldShow = Platform.OS === 'android';
       setShowAndroidAnnualPrice(shouldShow);
     };
 
@@ -130,16 +125,9 @@ const Suscripcion = () => {
         if (typeof purchase.customerInfo.entitlements.active['pro'] !== 'undefined') {
           dispatch(setSuscripcionActiva(true));
           // Paywall will be dismissed automatically
-          await analytics().logEvent('confirmarSuscripcion', {
-            offering: currentOffering.availablePackages[Number(isPruebaGratutitaActivada)]?.product?.identifier,
-          });
         }
-      } else {
-        await analytics().logEvent('cerrarConfirmarSuscripcion');
       }
-      await analytics().logEvent('botonConfirmarSuscripcion');
     } catch (error) {
-      await analytics().logEvent('cerrarConfirmarSuscripcion');
       console.error('Purchase failed:', error);
     } finally {
       setIsLoading(false);
@@ -159,7 +147,6 @@ const Suscripcion = () => {
       setLocalPrices((prev) => ({ ...prev, annual: price }));
     }
 
-    await analytics().logEvent('elegirSuscripcionAnual');
   };
 
   const elegirSuscripcionSemanal = async () => {
@@ -173,12 +160,10 @@ const Suscripcion = () => {
       setLocalPrices((prev) => ({ ...prev, weekly: price }));
     }
 
-    await analytics().logEvent('elegirSuscripcionSemanal');
   };
 
   const cerrarPantalla = async () => {
     // Paywall will be dismissed automatically
-    await analytics().logEvent('skipSuscripcion');
   };
 
   const restaurarCompra = async () => {
@@ -190,7 +175,6 @@ const Suscripcion = () => {
         console.log('Restaurar compra');
         dispatch(setSuscripcionActiva(true));
         // Paywall will be dismissed automatically
-        await analytics().logEvent('restaurarCompra');
         // await clearKey(keys.messageLimits);
       }
     } catch (e) {}

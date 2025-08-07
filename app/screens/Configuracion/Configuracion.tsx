@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Text, StyleSheet, View, TouchableOpacity } from 'react-native';
-import analytics from '@react-native-firebase/analytics';
 
 import { AppNavigatorProp } from '../../types/navigation';
 import SpacedContainer from '@/app/components/SpacedContainer';
@@ -69,31 +68,17 @@ const Configuracion: React.FC<Props> = ({ navigation }) => {
       setCurrentLanguage(languageForCountry);
     }
 
-    await analytics().logEvent('pais', {
-      nombrePais,
-    });
   };
 
   const seleccionarEdad = async (rangoEdad: RangosEdades) => {
     console.log('rangoEdad: ', rangoEdad);
     dispatch(setEdad(rangoEdad));
     storeData(keys.edad, rangoEdad);
-    try {
-      const result = await analytics().logEvent('edad', {
-        rangoEdad,
-      });
-      console.log('result: ', result);
-    } catch (error) {
-      console.log(error);
-    }
   };
 
   const selectLanguage = async (languageCode: string) => {
     await changeLanguage(languageCode);
     setCurrentLanguage(languageCode);
-    await analytics().logEvent('language_change', {
-      language: languageCode,
-    });
   };
 
   return (

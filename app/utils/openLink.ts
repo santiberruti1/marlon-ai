@@ -1,11 +1,7 @@
 import { Linking, Alert } from 'react-native';
-import analytics from '@react-native-firebase/analytics';
 
 const openLinkInBrowser = async (url: string) => {
   try {
-    await analytics().logEvent('openLinkInBrowser', {
-      url,
-    });
     const supported = await Linking.canOpenURL(url);
     if (supported) {
       await Linking.openURL(url);

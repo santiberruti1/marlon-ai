@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Alert, Platform, TextInput, Modal } from 'react-native';
 import Octicons from '@expo/vector-icons/Octicons';
-import analytics from '@react-native-firebase/analytics';
 import Purchases from 'react-native-purchases';
 import { Linking } from 'react-native';
 import * as Clipboard from 'expo-clipboard';
@@ -77,7 +76,6 @@ const InicioScreen: React.FC<Props> = ({ navigation }) => {
       if (typeof restore.entitlements.active['pro'] !== 'undefined') {
         console.log('Restaurar compra');
         dispatch(setSuscripcionActiva(true));
-        await analytics().logEvent('restaurarCompra');
       }
     } catch (e) {}
   };

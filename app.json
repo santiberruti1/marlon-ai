@@ -14,7 +14,6 @@
       "config": {
         "usesNonExemptEncryption": false
       },
-      "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "Marlon AI needs access to your photos to analyze them and provide responses."
       }
@@ -25,7 +24,6 @@
         "backgroundColor": "#f84f4f"
       },
       "package": "com.santiberruti1.marlonai",
-      "googleServicesFile": "./google-services.json",
       "permissions": [
         "READ_EXTERNAL_STORAGE"
       ]
@@ -37,7 +35,6 @@
     },
     "plugins": [
       "expo-router",
-      "@react-native-firebase/app",
       [
         "expo-build-properties",
         {

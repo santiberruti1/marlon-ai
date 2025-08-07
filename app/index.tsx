@@ -10,28 +10,22 @@ import {
 } from '@expo-google-fonts/montserrat';
 import { OpenSans_700Bold, OpenSans_600SemiBold, OpenSans_400Regular } from '@expo-google-fonts/open-sans';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import analytics from '@react-native-firebase/analytics';
 import Toast from 'react-native-toast-message';
-import { initializeFeatureFlags } from '@/app/services/featureFlags';
 import { SuperwallProvider } from 'expo-superwall';
+import { View } from 'react-native';
 
 import 'expo-dev-client';
 import 'react-native-gesture-handler';
-
-const SUPERWALL_PUBLIC_API_KEY = process.env.EXPO_PUBLIC_SUPERWALL_PUBLIC_API_KEY;
 
 // Import i18n configuration
 import '@/app/i18n';
 
 import AppNavigation from './navigation/AppNavigation';
-
 import store from './redux/store/configureStore';
-import { View } from 'react-native';
+
+const SUPERWALL_PUBLIC_API_KEY = process.env.EXPO_PUBLIC_SUPERWALL_PUBLIC_API_KEY;
 
 const queryClient = new QueryClient();
-
-// Initialize feature flags
-initializeFeatureFlags().catch(console.error);
 
 export default function Index() {
   const [fontsLoaded] = useFonts({
