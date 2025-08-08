@@ -22,8 +22,11 @@ import '@/app/i18n';
 
 import AppNavigation from './navigation/AppNavigation';
 import store from './redux/store/configureStore';
+import { analytics } from './services/analytics/mixpanel';
+import { getData, getUserId, keys } from './utils/asyncStorage';
 
 const SUPERWALL_PUBLIC_API_KEY = process.env.EXPO_PUBLIC_SUPERWALL_PUBLIC_API_KEY;
+const MIXPANEL_TOKEN = process.env.EXPO_PUBLIC_MIXPANEL_TOKEN || process.env.MIXPANEL_TOKEN;
 
 const queryClient = new QueryClient();
 
@@ -37,6 +40,28 @@ export default function Index() {
     OpenSansRegular: OpenSans_400Regular,
     OpenSansBold: OpenSans_700Bold,
   });
+
+  React.useEffect(() => {
+    const initAnalytics = async () => {
+      await analytics.init(MIXPANEL_TOKEN);
+      const userId = await getUserId();
+      await analytics.identify(userId);
+
+      const savedPais = await getData(keys.pais);
+      const savedEdad = await getData(keys.edad);
+      analytics.setUserProperties({
+        userId,
+        country: savedPais || undefined,
+        age: savedEdad || undefined,
+      });
+      analytics.registerSuperProperties({
+        userId,
+        country: savedPais || undefined,
+        age: savedEdad || undefined,
+      });
+    };
+    initAnalytics();
+  }, []);
 
   return (
     <Provider store={store}>

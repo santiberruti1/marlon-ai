@@ -1,20 +1,20 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import { getOnboardingConfig } from '../../config/onboardingConfig';
-import { OnboardingResponse } from '../../types/onboarding';
+import { OnboardingResponse } from '@/app/types/onboarding';
 import { useNavigation } from '@react-navigation/native';
 import { AppNavigatorProp } from '../../types/navigation';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { setPais, setEdad } from '../../redux/slices/appSlice';
 import { keys, storeData } from '../../utils/asyncStorage';
 import { Paises, RangosEdades } from '../../types/general';
 import { completeOnboarding } from '../../redux/slices/onboardingSlice';
 import i18n from '../../i18n';
 import { useSuperwallPaywall } from '../../hooks/useSuperwallPaywall';
-import { useSelector } from 'react-redux';
 import { AppState } from '../../types/state';
 import { sortCountriesWithDetectedFirst } from '../../utils/deviceCountry';
 import { getCountryEmoji } from '../../utils/countryEmoji';
+import { analytics, mapOnboardingResponsesToProps } from '../../services/analytics/mixpanel';
 
 const OnboardingFlow: React.FC = () => {
   const navigation = useNavigation<AppNavigatorProp>();
@@ -32,9 +32,9 @@ const OnboardingFlow: React.FC = () => {
   useEffect(() => {
     const updateConfig = () => {
       const newConfig = getOnboardingConfig();
-      
+
       // Find the country screen and update it with our cached sorted countries
-      const countryScreenIndex = newConfig.screens.findIndex(screen => screen.id === 'country');
+      const countryScreenIndex = newConfig.screens.findIndex((screen) => screen.id === 'country');
       if (countryScreenIndex !== -1 && newConfig.screens[countryScreenIndex].type === 'question') {
         newConfig.screens[countryScreenIndex].options = sortedCountries.map((pais, index) => ({
           id: `${pais}_${index}`, // Add index to make IDs unique
@@ -43,7 +43,7 @@ const OnboardingFlow: React.FC = () => {
           icon: getCountryEmoji(pais),
         }));
       }
-      
+
       setConfig(newConfig);
     };
 
@@ -64,7 +64,7 @@ const OnboardingFlow: React.FC = () => {
 
     if (countryResponse) {
       // Extract country name from ID (format: "CountryName_index")
-      const selectedCountryId = countryResponse.selectedOptionId;
+      const selectedCountryId = countryResponse.selectedOptionId as string;
       const selectedCountry = selectedCountryId.split('_')[0] as Paises;
       dispatch(setPais(selectedCountry));
       await storeData(keys.pais, selectedCountry);
@@ -76,10 +76,19 @@ const OnboardingFlow: React.FC = () => {
       await storeData(keys.edad, selectedAge);
     }
 
-    // Handle other responses
-    const platformsResponse = responses.find((r) => r.screenId === 'platforms');
-    const goalsResponse = responses.find((r) => r.screenId === 'goals');
-    const experienceResponse = responses.find((r) => r.screenId === 'experience');
+    // Prepare and send analytics
+    try {
+      const userProps = mapOnboardingResponsesToProps(responses);
+      analytics.setUserProperties(userProps);
+      analytics.registerSuperProperties(userProps);
+      analytics.track('Onboarding Completed', {
+        ...userProps,
+        totalSteps: config.screens.length,
+      });
+      analytics.flush();
+    } catch (e) {
+      console.error('Failed to send onboarding analytics:', e);
+    }
 
     // Set onboarding as completed in both AsyncStorage and Redux
     await storeData(keys.onboardingCompleted, 'true');

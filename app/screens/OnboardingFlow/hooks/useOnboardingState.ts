@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { OnboardingScreen, OnboardingResponse, QuestionScreen } from '../../../types/onboarding';
 import { addResponse, setCurrentScreen, completeOnboarding } from '../../../redux/slices/onboardingSlice';
 import { RootState } from '../../../redux/store/rootReducer';
+import { analytics } from '@/app/services/analytics/mixpanel';
 
 export const useOnboardingState = (screens: OnboardingScreen[]) => {
   const dispatch = useDispatch();
@@ -50,14 +51,20 @@ export const useOnboardingState = (screens: OnboardingScreen[]) => {
         console.log('Adding response:', newResponse); // Debug log
         dispatch(addResponse(newResponse));
         updatedResponses = [...responses, newResponse];
+        analytics.track('Onboarding Response Added', newResponse as any);
       }
     }
 
     if (currentScreenIndex < screens.length - 1) {
       dispatch(setCurrentScreen(currentScreenIndex + 1));
+      analytics.track('Onboarding Next Screen', {
+        fromIndex: currentScreenIndex,
+        toIndex: currentScreenIndex + 1,
+      });
       setSelectedOptions([]);
     } else {
       dispatch(completeOnboarding());
+      analytics.track('Onboarding Marked Completed');
     }
 
     return updatedResponses;
@@ -66,6 +73,10 @@ export const useOnboardingState = (screens: OnboardingScreen[]) => {
   const handleBack = useCallback(() => {
     if (currentScreenIndex > 0) {
       dispatch(setCurrentScreen(currentScreenIndex - 1));
+      analytics.track('Onboarding Previous Screen', {
+        fromIndex: currentScreenIndex,
+        toIndex: currentScreenIndex - 1,
+      });
 
       // Recuperar las opciones seleccionadas anteriormente
       const previousScreen = screens[currentScreenIndex - 1];

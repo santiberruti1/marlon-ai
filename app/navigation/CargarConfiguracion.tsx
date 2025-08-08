@@ -23,8 +23,7 @@ const CargarConfiguracion: React.FC<Props> = ({ children }) => {
   const [datoFaltante, setDatoFaltante] = useState(false);
   const [isInitialized, setIsInitialized] = useState(false);
   const superwall = useSuperwall();
-  const { user, subscriptionStatus } = useUser();
-  console.log('🔍 User:', user);
+  const { subscriptionStatus } = useUser();
 
   useEffect(() => {
     initializeDailyCounter();

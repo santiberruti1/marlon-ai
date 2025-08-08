@@ -1,7 +1,6 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { OnboardingConfig, OnboardingResponse } from '../types/onboarding.types';
 import { useOnboardingState } from '../hooks/useOnboardingState';
 import { useOnboardingAnimations } from '../hooks/useOnboardingAnimations';
 import { IntroScreen } from './ScreenComponents/IntroScreen';
@@ -12,10 +11,11 @@ import { DemoScreen } from './ScreenComponents/DemoScreen';
 import { ReviewScreen } from './ScreenComponents/ReviewScreen';
 import { StatsScreen } from './ScreenComponents/StatsScreen';
 import { OnboardingHeader } from './OnboardingHeader';
+import { analytics } from '@/app/services/analytics/mixpanel';
 
 interface OnboardingScreenProps {
-  config: OnboardingConfig;
-  onComplete: (responses: OnboardingResponse[]) => void;
+  config: any;
+  onComplete: (responses: any[]) => void;
 }
 
 export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ config, onComplete }) => {
@@ -31,6 +31,16 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ config, onCo
   const progress =
     currentScreenIndex === config.screens.length - 1 ? 100 : (currentScreenIndex / (config.screens.length - 1)) * 100;
 
+  React.useEffect(() => {
+    if (!currentScreen) return;
+    analytics.track('Onboarding Screen Viewed', {
+      screenId: currentScreen.id,
+      screenType: currentScreen.type,
+      index: currentScreenIndex,
+      progress,
+    });
+  }, [currentScreenIndex, currentScreen?.id]);
+
   const renderCurrentScreen = () => {
     if (!currentScreen) {
       console.warn('No screen found for index:', currentScreenIndex);
@@ -41,32 +51,48 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ config, onCo
       screen: currentScreen,
       onContinue: () => {
         const newResponses = handleContinue();
+        analytics.track('Onboarding Continue', {
+          screenId: currentScreen.id,
+          screenType: currentScreen.type,
+          index: currentScreenIndex,
+        });
         if (newResponses && currentScreenIndex === config.screens.length - 1) {
           onComplete(newResponses);
         }
       },
-      onBack: handleBack,
+      onBack: () => {
+        analytics.track('Onboarding Back', {
+          screenId: currentScreen.id,
+          screenType: currentScreen.type,
+          index: currentScreenIndex,
+        });
+        handleBack();
+      },
       progress,
       isIntroScreen: currentScreen.type === 'intro',
     };
 
     switch (currentScreen.type) {
       case 'intro':
-        return <IntroScreen {...commonProps} />;
+        return <IntroScreen {...(commonProps as any)} />;
       case 'question':
         return (
-          <QuestionScreen {...commonProps} selectedOptions={selectedOptions} onOptionSelect={handleOptionSelect} />
+          <QuestionScreen
+            {...(commonProps as any)}
+            selectedOptions={selectedOptions}
+            onOptionSelect={handleOptionSelect}
+          />
         );
       case 'demo':
-        return <DemoScreen {...commonProps} />;
+        return <DemoScreen {...(commonProps as any)} />;
       case 'review':
-        return <ReviewScreen {...commonProps} />;
+        return <ReviewScreen {...(commonProps as any)} />;
       case 'completion':
-        return <CompletionScreen {...commonProps} />;
+        return <CompletionScreen {...(commonProps as any)} />;
       case 'loading':
-        return <LoadingScreen {...commonProps} responses={responses} />;
+        return <LoadingScreen {...(commonProps as any)} responses={responses} />;
       case 'stats':
-        return <StatsScreen {...commonProps} />;
+        return <StatsScreen {...(commonProps as any)} />;
       default:
         return null;
     }

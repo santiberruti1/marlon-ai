@@ -104,3 +104,12 @@ Puede que salten muchos errores de java y cosas, pero se van solucionando
 ```bash
 eas build --profile development  --platform android --local
 ```
+
+## Analytics (Mixpanel)
+
+- Set env variable `EXPO_PUBLIC_MIXPANEL_TOKEN` (or `MIXPANEL_TOKEN`) with your project token.
+- Events wired:
+  - `Onboarding Screen Viewed`, `Onboarding Option Selected`, `Onboarding Continue`, `Onboarding Back`
+  - `Onboarding Response Added`, `Onboarding Completed`
+  - `Paywall Triggered`, `Paywall Shown`, `Paywall Dismissed`, `Subscription Activated`, `Paywall Show Failed`, `Paywall Error`
+- User properties are set from onboarding answers (country, age, platforms, target, goals, experience) and `subscribed` on purchase.

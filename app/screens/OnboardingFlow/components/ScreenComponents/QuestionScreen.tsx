@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, Keyboard, Image } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
-import { QuestionScreen as QuestionScreenType, ScreenComponentProps } from '../../types/onboarding.types';
+import { ScreenComponentProps } from '../../types/onboarding.types';
+type QuestionScreenType = any;
 import { OnboardingBottomBar } from '../OnboardingBottomBar';
 import { Paises } from '../../../../types/general';
 import { changeLanguage, languages } from '../../../../i18n';
+import { analytics } from '@/app/services/analytics/mixpanel';
 
 // Mapping between countries and languages
 const countryToLanguage: Record<Paises, string> = {
@@ -65,6 +67,14 @@ export const QuestionScreen: React.FC<ScreenComponentProps> = ({
       }
     }
 
+    const option = (questionScreen.options as any[]).find((opt: any) => opt.id === optionId);
+    analytics.track('Onboarding Option Selected', {
+      screenId: questionScreen.id,
+      optionId,
+      optionLabel: option?.label ?? optionId,
+      multi: !!questionScreen.multipleSelection,
+    });
+
     onOptionSelect?.(optionId);
   };
 
@@ -95,11 +105,11 @@ export const QuestionScreen: React.FC<ScreenComponentProps> = ({
 
   const filteredOptions =
     questionScreen.id === 'country' && searchQuery
-      ? questionScreen.options
-          .filter((option) => matchesCountrySearch(option, searchQuery))
+      ? (questionScreen.options as any[])
+          .filter((option: any) => matchesCountrySearch(option, searchQuery))
           // Remove duplicates based on option.id
-          .filter((option, index, self) => index === self.findIndex((o) => o.id === option.id))
-      : questionScreen.options;
+          .filter((option: any, index: number, self: any[]) => index === self.findIndex((o: any) => o.id === option.id))
+      : (questionScreen.options as any[]);
 
   return (
     <View style={styles.container}>
