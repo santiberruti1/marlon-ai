@@ -49,5 +49,5 @@ Marlon AI
  - Configurar todo en la appstore, fotos, suscripciones, etc
 
  ANTES DE QUE EXPLOTE:
- - Android require actualizar la verison minima o algo asi (no se la fecha)
+ - Android require actualizar la verison minima o algo asi (antes del 31 de agosto)
  - Chat gpt require usar omni-moderation en vez de text-moderation (antes del 27 octubre) 

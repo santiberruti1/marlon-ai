@@ -12,6 +12,7 @@ import { ReviewScreen } from './ScreenComponents/ReviewScreen';
 import { StatsScreen } from './ScreenComponents/StatsScreen';
 import { OnboardingHeader } from './OnboardingHeader';
 import { analytics } from '@/app/services/analytics/mixpanel';
+import { Events } from '@/app/services/analytics/events';
 
 interface OnboardingScreenProps {
   config: any;
@@ -33,7 +34,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ config, onCo
 
   React.useEffect(() => {
     if (!currentScreen) return;
-    analytics.track('Onboarding Screen Viewed', {
+    analytics.track(Events.Onboarding.ScreenViewed, {
       screenId: currentScreen.id,
       screenType: currentScreen.type,
       index: currentScreenIndex,
@@ -51,7 +52,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ config, onCo
       screen: currentScreen,
       onContinue: () => {
         const newResponses = handleContinue();
-        analytics.track('Onboarding Continue', {
+        analytics.track(Events.Onboarding.Continue, {
           screenId: currentScreen.id,
           screenType: currentScreen.type,
           index: currentScreenIndex,
@@ -61,7 +62,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({ config, onCo
         }
       },
       onBack: () => {
-        analytics.track('Onboarding Back', {
+        analytics.track(Events.Onboarding.Back, {
           screenId: currentScreen.id,
           screenType: currentScreen.type,
           index: currentScreenIndex,

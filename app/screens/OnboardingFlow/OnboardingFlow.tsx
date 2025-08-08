@@ -8,13 +8,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setPais, setEdad } from '../../redux/slices/appSlice';
 import { keys, storeData } from '../../utils/asyncStorage';
 import { Paises, RangosEdades } from '../../types/general';
-import { completeOnboarding } from '../../redux/slices/onboardingSlice';
 import i18n from '../../i18n';
 import { useSuperwallPaywall } from '../../hooks/useSuperwallPaywall';
 import { AppState } from '../../types/state';
 import { sortCountriesWithDetectedFirst } from '../../utils/deviceCountry';
 import { getCountryEmoji } from '../../utils/countryEmoji';
+import { completeOnboarding } from '../../redux/slices/onboardingSlice';
 import { analytics, mapOnboardingResponsesToProps } from '../../services/analytics/mixpanel';
+import { Events } from '@/app/services/analytics/events';
 
 const OnboardingFlow: React.FC = () => {
   const navigation = useNavigation<AppNavigatorProp>();
@@ -81,7 +82,7 @@ const OnboardingFlow: React.FC = () => {
       const userProps = mapOnboardingResponsesToProps(responses);
       analytics.setUserProperties(userProps);
       analytics.registerSuperProperties(userProps);
-      analytics.track('Onboarding Completed', {
+      analytics.track(Events.Onboarding.Completed, {
         ...userProps,
         totalSteps: config.screens.length,
       });

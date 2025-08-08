@@ -3,11 +3,13 @@ import { View, Text, TouchableOpacity, ScrollView, StyleSheet, TextInput, Keyboa
 import * as Haptics from 'expo-haptics';
 import { Ionicons } from '@expo/vector-icons';
 import { ScreenComponentProps } from '../../types/onboarding.types';
-type QuestionScreenType = any;
 import { OnboardingBottomBar } from '../OnboardingBottomBar';
 import { Paises } from '../../../../types/general';
 import { changeLanguage, languages } from '../../../../i18n';
 import { analytics } from '@/app/services/analytics/mixpanel';
+import { Events } from '@/app/services/analytics/events';
+
+type QuestionScreenType = any;
 
 // Mapping between countries and languages
 const countryToLanguage: Record<Paises, string> = {
@@ -68,7 +70,7 @@ export const QuestionScreen: React.FC<ScreenComponentProps> = ({
     }
 
     const option = (questionScreen.options as any[]).find((opt: any) => opt.id === optionId);
-    analytics.track('Onboarding Option Selected', {
+    analytics.track(Events.Onboarding.OptionSelected, {
       screenId: questionScreen.id,
       optionId,
       optionLabel: option?.label ?? optionId,
@@ -143,7 +145,7 @@ export const QuestionScreen: React.FC<ScreenComponentProps> = ({
         contentContainerStyle={styles.optionsContentContainer}
         showsVerticalScrollIndicator={false}
       >
-        {filteredOptions.map((option) => (
+        {filteredOptions.map((option: any) => (
           <TouchableOpacity
             key={option.id}
             style={[styles.optionButton, selectedOptions.includes(option.id) && styles.optionButtonSelected]}
