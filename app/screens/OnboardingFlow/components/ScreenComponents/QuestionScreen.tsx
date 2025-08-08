@@ -128,7 +128,7 @@ export const QuestionScreen: React.FC<ScreenComponentProps> = ({
             <Ionicons name="search" size={20} color="#6B7280" style={styles.searchIcon} />
             <TextInput
               style={styles.searchInput}
-              placeholder={questionScreen.search || 'Search country...'}
+              placeholder={questionScreen.search || ''}
               value={searchQuery}
               onChangeText={setSearchQuery}
               placeholderTextColor="#6B7280"

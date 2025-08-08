@@ -354,7 +354,7 @@ const MainComponent: React.FC<Props> = ({
             />
             <View style={{ flexDirection: 'row', gap: 10 }}>
               <TouchableOpacity onPress={handleSaveEditedMessage} style={styles.modalButton}>
-                <Text style={styles.modalButtonText}>Save</Text>
+                <Text style={styles.modalButtonText}>{i18n.t('common.saveButton')}</Text>
               </TouchableOpacity>
 
               <TouchableOpacity onPress={handleAddMessage} style={[styles.modalButton, { backgroundColor: '#4CAF50' }]}>
@@ -362,7 +362,7 @@ const MainComponent: React.FC<Props> = ({
               </TouchableOpacity>
             </View>
             <TouchableOpacity onPress={() => setModalVisible(false)}>
-              <Text style={styles.cancelText}>Cancel</Text>
+              <Text style={styles.cancelText}>{i18n.t('common.cancel')}</Text>
             </TouchableOpacity>
           </View>
         </View>

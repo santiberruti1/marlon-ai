@@ -1,4 +1,5 @@
 import { Linking, Alert } from 'react-native';
+import i18n from '@/app/i18n';
 
 const openLinkInBrowser = async (url: string) => {
   try {
@@ -6,10 +7,10 @@ const openLinkInBrowser = async (url: string) => {
     if (supported) {
       await Linking.openURL(url);
     } else {
-      Alert.alert('Error', `Don't know how to open this URL: ${url}`);
+      Alert.alert(i18n.t('common.error'), i18n.t('common.errorOpenUrl', { url }));
     }
-  } catch (error) {
-    Alert.alert('Error', `An error occurred: ${error.message}`);
+  } catch (error: any) {
+    Alert.alert(i18n.t('common.error'), i18n.t('common.errorOccurred', { message: error?.message ?? '' }));
   }
 };
 

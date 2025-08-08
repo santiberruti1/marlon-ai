@@ -122,7 +122,7 @@ const InicioScreen: React.FC<Props> = ({ navigation }) => {
 
         {OFFLINE_MODE && (
           <TouchableOpacity onPress={clearAsyncStorage} style={styles.bottomButton}>
-            <Text style={styles.legalText}>Clear Storage</Text>
+            <Text style={styles.legalText}>{i18n.t('common.clearStorage')}</Text>
           </TouchableOpacity>
         )}
       </View>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, Modal } from 'react-native';
 import { typography } from '../utils/theme';
+import i18n from '@/app/i18n';
 import { useDispatch } from 'react-redux';
 import { setSuscripcionActiva, setEditorMode } from '../redux/slices/appSlice';
 
@@ -36,20 +37,20 @@ const RedeemCodeModal: React.FC<RedeemCodeModalProps> = ({ visible, onClose }) =
     <Modal visible={visible} transparent animationType="slide">
       <View style={styles.modalOverlay}>
         <View style={styles.modalContainer}>
-          <Text style={styles.modalTitle}>Ingresar código</Text>
+          <Text style={styles.modalTitle}>{i18n.t('common.enterCode')}</Text>
           <TextInput
             style={styles.input}
-            placeholder={''}
+            placeholder={i18n.t('common.enterCode')}
             value={redeemCode}
             onChangeText={setRedeemCode}
             onSubmitEditing={handleRedeemCode}
             returnKeyType="done"
           />
           <TouchableOpacity onPress={handleRedeemCode} style={styles.modalButton}>
-            <Text style={styles.modalButtonText}>Confirmar</Text>
+            <Text style={styles.modalButtonText}>{i18n.t('common.confirm')}</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={onClose}>
-            <Text style={styles.cancelText}>Cancelar</Text>
+            <Text style={styles.cancelText}>{i18n.t('common.cancel')}</Text>
           </TouchableOpacity>
         </View>
       </View>

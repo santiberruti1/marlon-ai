@@ -1,5 +1,6 @@
 import React from 'react';
 import { Text, StyleSheet, View } from 'react-native';
+import i18n from '@/app/i18n';
 
 import { AppNavigatorProp } from '../types/navigation';
 import BotonVolver from './BotonVolver';
@@ -22,7 +23,7 @@ const Header: React.FC<Props> = ({ navigation, volver = false, logo = false, chi
       <View style={styles.center}>
         {logo && (
           <View style={styles.logoContainer}>
-            <Text style={styles.logo}>Chamuyo AI</Text>
+            <Text style={styles.logo}>{i18n.t('common.appName')}</Text>
           </View>
         )}
       </View>

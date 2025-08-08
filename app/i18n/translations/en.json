@@ -10,7 +10,12 @@
     "copySupportEmail": "Support email copied to clipboard",
     "redeem": "Redeem code",
     "enterCode": "Enter code",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "saveButton": "Save",
+    "clearStorage": "Clear Storage",
+    "error": "Error",
+    "errorOpenUrl": "Don't know how to open this URL: {{url}}",
+    "errorOccurred": "An error occurred: {{message}}"
   },
   "mainComponent": {
     "option": "Option {{number}}",
@@ -170,8 +175,8 @@
       }
     },
     "stats": {
-      "title": "Chamuyo AI creates long-term results",
-      "subtitle": "87% of users reported improved social skills even in face-to-face interactions after 3 months of using Chamuyo AI"
+      "title": "Marlon AI creates long-term results",
+      "subtitle": "87% of users reported improved social skills even in face-to-face interactions after 3 months of using Marlon AI"
     },
     "experience": {
       "title": "How good are you at this?",
@@ -200,9 +205,9 @@
     },
     "review": {
       "title": "Give us a rating",
-      "subtitle": "Chamuyo AI is helping thousands of people like you",
+      "subtitle": "Marlon AI is helping thousands of people like you",
       "buttonText": "Get Started",
-      "usersCount": "+50k Chamuyo AI users",
+      "usersCount": "+50k Marlon AI users",
       "testimonials": {
         "testimonial1": {
           "name": "Richard P.",
