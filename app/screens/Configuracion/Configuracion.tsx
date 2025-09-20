@@ -49,6 +49,14 @@ const countryToLanguage: Record<Paises, string> = {
   [Paises.Australia]: languages.ingles,
   [Paises.Inglaterra]: languages.ingles,
   [Paises.NuevaZelanda]: languages.ingles,
+  [Paises.Irlanda]: languages.ingles,
+  [Paises.Escocia]: languages.ingles,
+  [Paises.Gales]: languages.ingles,
+  [Paises.Sudafrica]: languages.ingles,
+  [Paises.Jamaica]: languages.ingles,
+  [Paises.Singapur]: languages.ingles,
+  [Paises.Filipinas]: languages.ingles,
+  [Paises.India]: languages.ingles,
 };
 
 const Configuracion: React.FC<Props> = ({ navigation }) => {
@@ -67,7 +75,6 @@ const Configuracion: React.FC<Props> = ({ navigation }) => {
       await changeLanguage(languageForCountry);
       setCurrentLanguage(languageForCountry);
     }
-
   };
 
   const seleccionarEdad = async (rangoEdad: RangosEdades) => {

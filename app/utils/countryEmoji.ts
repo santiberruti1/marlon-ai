@@ -50,6 +50,22 @@ export const getCountryEmoji = (pais: Paises): string => {
       return '🇦🇺';
     case Paises.NuevaZelanda:
       return '🇳🇿';
+    case Paises.Irlanda:
+      return '🇮🇪';
+    case Paises.Escocia:
+      return '🏴󠁧󠁢󠁳󠁣󠁴󠁿';
+    case Paises.Gales:
+      return '🏴󠁧󠁢󠁷󠁬󠁳󠁿';
+    case Paises.Sudafrica:
+      return '🇿🇦';
+    case Paises.Jamaica:
+      return '🇯🇲';
+    case Paises.Singapur:
+      return '🇸🇬';
+    case Paises.Filipinas:
+      return '🇵🇭';
+    case Paises.India:
+      return '🇮🇳';
     default:
       return '🌎';
   }

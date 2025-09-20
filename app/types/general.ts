@@ -45,6 +45,14 @@ export enum Paises {
   Inglaterra = 'England',
   Australia = 'Australia',
   NuevaZelanda = 'New Zealand',
+  Irlanda = 'Ireland',
+  Escocia = 'Scotland',
+  Gales = 'Wales',
+  Sudafrica = 'South Africa',
+  Jamaica = 'Jamaica',
+  Singapur = 'Singapore',
+  Filipinas = 'Philippines',
+  India = 'India',
 }
 
 export enum Iconos {

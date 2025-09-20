@@ -37,6 +37,14 @@ const countryToLanguage: Record<Paises, string> = {
   [Paises.Inglaterra]: languages.ingles,
   [Paises.Australia]: languages.ingles,
   [Paises.NuevaZelanda]: languages.ingles,
+  [Paises.Irlanda]: languages.ingles,
+  [Paises.Escocia]: languages.ingles,
+  [Paises.Gales]: languages.ingles,
+  [Paises.Sudafrica]: languages.ingles,
+  [Paises.Jamaica]: languages.ingles,
+  [Paises.Singapur]: languages.ingles,
+  [Paises.Filipinas]: languages.ingles,
+  [Paises.India]: languages.ingles,
 };
 
 export const QuestionScreen: React.FC<ScreenComponentProps> = ({
