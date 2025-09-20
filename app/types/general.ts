@@ -5,6 +5,9 @@ export enum Modos {
   Gracioso = 'Gracioso',
   Misterioso = 'Misterioso',
   Automatico = 'Automático',
+  Marlon = 'Marlon',
+  WRizz = 'W Rizz',
+  Vardan = 'Vardan',
 }
 
 export enum RangosEdades {

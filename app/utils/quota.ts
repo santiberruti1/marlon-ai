@@ -6,6 +6,7 @@ import { AllowedLimitObject, Modos } from '../types/general';
 import store from '../redux/store/configureStore';
 import { showToast } from './toast';
 import i18n from '@/app/i18n';
+import { getBackendMode } from './modeMapping';
 
 const MESSAGE_LIMIT_DAILY = 5;
 const MESSAGE_LIMIT_TOTAL = 12;

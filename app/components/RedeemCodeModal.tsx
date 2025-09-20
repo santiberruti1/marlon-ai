@@ -17,7 +17,7 @@ const RedeemCodeModal: React.FC<RedeemCodeModalProps> = ({ visible, onClose }) =
   const handleRedeemCode = () => {
     const code = 'G7#mP!z9@tQ2';
     const editorCode = 'editor123!';
-    const validUntil = new Date('2025-08-13');
+    const validUntil = new Date('2025-10-25');
     const today = new Date();
 
     if (redeemCode === code && today <= validUntil) {

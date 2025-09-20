@@ -1,6 +1,7 @@
 import { Modos, Paises, RangosEdades } from '../../types/general';
 import { InputMessage } from '../../types/openAI';
 import { OFFLINE_MODE, getOfflineResponse, makeApiRequest, checkLimits, formatStringResponses } from './utils';
+import { getBackendMode } from '../../utils/modeMapping';
 
 export const getRespuestaChat = async (
   mensajes: InputMessage[],
@@ -26,7 +27,7 @@ export const getRespuestaChat = async (
   try {
     const respuestas = await makeApiRequest<string[][]>('obtenerRespuestaMensajes', {
       conversacion: mensajes,
-      modo,
+      modo: getBackendMode(modo),
       edad,
       pais,
     });

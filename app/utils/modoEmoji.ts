@@ -1,21 +1,26 @@
-import { Modos } from "../types/general";
-
+import { Modos } from '../types/general';
 
 export const getModoEmoji = (modo: Modos): string => {
   switch (modo) {
     case Modos.Seductor:
-      return "😈";
+      return '😈';
     case Modos.Tranquilo:
-      return "😏"; 
+      return '😏';
     case Modos.Romantico:
-      return "🌹";
+      return '🌹';
     case Modos.Gracioso:
-      return "😂";
+      return '😂';
     case Modos.Misterioso:
-      return "🕵️";
+      return '🕵️';
     case Modos.Automatico:
-      return "🤖";
+      return '🤖';
+    case Modos.Marlon:
+      return '🥵';
+    case Modos.WRizz:
+      return '🏆';
+    case Modos.Vardan:
+      return '😮‍💨';
     default:
-      return "as";
+      return 'as';
   }
-}
+};

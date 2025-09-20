@@ -7,6 +7,7 @@ import { AppState } from '@/app/types/state';
 import { useGetRespuesta, useGetTranscripcion } from '@/app/hooks/useApi';
 import { MODO_DEFAULT } from '@/app/utils/quota';
 import i18n from '@/app/i18n';
+import { getBackendMode } from '@/app/utils/modeMapping';
 
 type Props = {
   navigation: AppNavigatorProp;
