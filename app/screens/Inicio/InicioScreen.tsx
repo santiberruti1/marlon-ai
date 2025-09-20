@@ -63,7 +63,7 @@ const InicioScreen: React.FC<Props> = ({ navigation }) => {
   }, [suscripcionActiva, hasShownInitialPaywall, showPaywall]);
 
   const copySupportEmailToClipboard = async () => {
-    await Clipboard.setStringAsync('chamuyoai@gmail.com'); // Copy the message
+    await Clipboard.setStringAsync('hello@marlon.one'); // Copy the message
     Alert.alert(i18n.t('common.copySupportEmail')); // Show feedback
   };
 
