@@ -25,20 +25,20 @@ General:
 
 
  USA:
- - Traducir paywall a otros idiomas
- - Cambiarle nombre a la app?
  - Agregar más países habla inglesa, Wales, Ireland, etc
  - Deployear serverless con nuevos idiomas de paises
  - Hacer pagina web? pagar para aparecer en busquedas de google? mejorar pagina privacy policy, terms of use, etc? Pagar para aparecer en busquedas appstore? o mejorar visibilidad por lo menos
- - En la appstore poner imagenes en ingles, descripcion en ingles, updetear el archivo de gelocalizacion
+ - En la appstore poner descripcion en ingles, updetear el archivo de gelocalizacion
  - Notificaciones?
  - Usar fonts de la paywall en toda la app (SF Pro rounded)
- - Comprar iphone y poner diferentes localidades con vpn para subir videos
+ - Crear más versiones de la paywall para distribuir a diferentes usuarios
  - Revisar toda la app en ingles
  - Poner tarjeta en superwall
+ - Cambiar el mail de soporte
  - Los user attributes deberian setearse sin tener que tener suscripcion, ya de una despues del onboarding
  - En la feature de los chamuyos randoms, hacer algo para que no repita. O hacer una lista de 100 chamuyos tipicos y mostrar esos, alguno AI en el medio, etc
  - Agregar mas modos de chamuyos tipo el Marlon, y alguna otra celebridad, W Rizz, etc
+ - Cuidado que en el onboarding mostramos fotos reales de minas
  - Revisar los textos de la paywall, onboarding, incio screen, a ver si tienen sentido en ingles
  - Cuando pones redeem code, el modal que se abre esta en español siempre (chequear en todos lados si hay textos que no estan en translation files)
  - A veces se queda ahi cargando como medi bug, me paso con la feature de los chamuyos random apenas me suscribi
@@ -49,5 +49,4 @@ Marlon AI
  - Configurar todo en la appstore, fotos, suscripciones, etc
 
  ANTES DE QUE EXPLOTE:
- - Android require actualizar la verison minima o algo asi (antes del 31 de agosto)
  - Chat gpt require usar omni-moderation en vez de text-moderation (antes del 27 octubre) 
